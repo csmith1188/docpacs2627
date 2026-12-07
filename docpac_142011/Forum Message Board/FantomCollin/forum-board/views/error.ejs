@@ -1,10 +1,10 @@
 <%- include('partials/header') %>
-
-    <h1 class='element'>
-        <%- status %>
+    <h1>Error <%= status %>
     </h1>
-    <h2 class='element'>
-        <%- statusInstr %>
-    </h2>
-
+    <p>
+        <%= message %>
+    </p>
+    <p><a href="<%= backLink %>">
+            <%= backText %>
+        </a></p>
     <%- include('partials/footer') %>

@@ -1,28 +1,40 @@
 <%- include('partials/header') %>
-
-<h1 id="title"><%- title %></h1>
-
-<div id="thread">
-        <%- thread %>
-</div>
-
-<div id="replies">
-    <form method="POST" action="/threads/<%= threadId %>/replies">
-        <textarea name="reply" placeholder="Reply here!!!111!!1"></textarea> <br/>
-        <button>REPLY!!!</button>
-    </form>
-
-    <% if (replies && replies.length > 0) { %>
-        <% replies.forEach(item => { %>
-            <div class="reply">
-                <strong><%= item.username %></strong>
-                <p><%= item.body %></p>
-            </div>
-        <% }) %>
-    <% } else { %>
-        <p>No replies yet.</p>
-    <% } %>
-</div>
-
-
-        <%- include('partials/footer') %>
+    <h1>
+        <%= thread.title %>
+    </h1>
+    <p>by <a href="/users/<%= thread.user_id %>">
+            <%= thread.username %>
+        </a> on <%= thread.created_at %>
+    </p>
+    <p>
+        <%= thread.body %>
+    </p>
+    <% if (currentUser) { %>
+<hr style="width: 100%;"/>
+        <h2>Replies</h2>
+        <% if (replies.length===0) { %>
+            <p>No replies yet.</p>
+            <% } else { %>
+                <% replies.forEach(r=> { %>
+                    <div class="reply">
+                        <p>
+                            <%= r.body %>
+                        </p>
+                        <small>
+                            <a href="/users/<%= r.user_id %>">
+                                <%= r.username %>
+                            </a> on <%= r.created_at %>
+                        </small>
+                    </div>
+                    <hr style="width: 100%;"/>
+                    <% }) %>
+                        <% } %>
+                            <form action="/threads/<%= thread.id %>/replies" method="POST">
+                                <label for="body">Your reply</label>
+                                <textarea id="body" name="body" rows="4" maxlength="5000" required></textarea>
+                                <button type="submit">Reply</button>
+                            </form>
+                            <% } else { %>
+                                <p><a href="/login">Log in</a> to reply.</p>
+                                <% } %>
+                                    <%- include('partials/footer') %>

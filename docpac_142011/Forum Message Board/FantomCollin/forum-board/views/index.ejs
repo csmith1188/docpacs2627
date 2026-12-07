@@ -1,23 +1,21 @@
 <%- include('partials/header') %>
+<h1>Forum Board</h1>
 
-    <h1>Forum Board</h1>
+<% if (currentUser) { %>
+  <p><a href="/threads/new">Start a new thread</a></p>
+<% } %>
 
-    <% if (threads.length===0) { %>
-        <p>No threads yet.</p>
-        <% } else { %>
-            <ul>
-                <% threads.forEach(thread=> { %>
-                    <li>
-                        <a href="/threads/<%= thread.id %>">
-                            <%= thread.title %>
-                        </a>
-                        by <a href="/users/<%= thread.user_id %>">
-                            <%= thread.username %>
-                        </a>
-                        on <%= thread.created_at %>
-                    </li>
-                    <% }) %>
-            </ul>
-            <% } %>
-
-                <%- include('partials/footer') %>
+<% if (threads.length === 0) { %>
+  <p>No threads yet.</p>
+<% } else { %>
+  <ul>
+    <% threads.forEach(t => { %>
+      <li>
+        <a href="/threads/<%= t.id %>"><%= t.title %></a>
+        by <a href="/users/<%= t.user_id %>"><%= t.username %></a>
+        on <%= t.created_at %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include('partials/footer') %>
