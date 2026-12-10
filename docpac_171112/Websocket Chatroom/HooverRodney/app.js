@@ -48,7 +48,7 @@ io.use((socket, next) => {
     const socketSession = socket.request.session;
     if(socketSession?.userId) {
         socket.username = socketSession.username;
-        socket.id = socketSession.userId;
+        socket.userId = socketSession.userId;
         next();
     } else {
             next(new Error("No user ID"));
@@ -56,8 +56,15 @@ io.use((socket, next) => {
 });
 
 io.on("connection", socket => {
-    console.log(socket.username + " " + socket.id);
-})
+    console.log(`Socket Username: ${socket.username}; Socket User ID: ${socket.userId}; Socket ID: ${socket.id}`);
+    socket.on("joinRoom", roomToJoin => {
+        if (roomToJoin != "general" || roomToJoin != "games" || roomToJoin != "help") {
+
+        } else {
+
+        }
+    });
+});
 
 app.use((req, res, next) => {
     if (req.session.userId) {
