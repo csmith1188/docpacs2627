@@ -40,28 +40,63 @@ app.use(express.urlencoded({ extended: false })); //URL-Encoding Middleware
 // }));
 app.use(sessionMiddleware);
 
+
 io.use((socket, next) => {
     sessionMiddleware(socket.request, {}, next);
 });
 
 io.use((socket, next) => {
     const socketSession = socket.request.session;
-    if(socketSession?.userId) {
+    if (socketSession?.userId) {
         socket.username = socketSession.username;
         socket.userId = socketSession.userId;
         next();
     } else {
-            next(new Error("No user ID"));
+        next(new Error("No user ID"));
     }
 });
+
+const rooms = new Map();
+const generalRoom = new Map();
+const gamesRoom = new Map();
+const helpRoom = new Map();
+
+rooms.set("general", generalRoom);
+rooms.set("games", gamesRoom);
+rooms.set("help", helpRoom);
+
+function userList(u) {
+    const roomToEdit = rooms.get(u);
+    const roomValues = roomToEdit.values();
+    const arrayedList = Array.from(roomValues);
+    console.log(`List: ${arrayedList}`);
+}
 
 io.on("connection", socket => {
     console.log(`Socket Username: ${socket.username}; Socket User ID: ${socket.userId}; Socket ID: ${socket.id}`);
     socket.on("joinRoom", roomToJoin => {
-        if (roomToJoin != "general" || roomToJoin != "games" || roomToJoin != "help") {
-
+        if (roomToJoin === "general" || roomToJoin === "games" || roomToJoin === "help") {
+            const previousRoom = socket.currentRoom;
+            //Leaves the current room
+            if (previousRoom && previousRoom !== roomToJoin) {
+                socket.leave(previousRoom);
+                const roomToDelete = rooms.get(previousRoom);
+                roomToDelete.delete(socket.id);
+                console.log(`User (${socket.username}) left room: ${previousRoom}`);
+                userList(previousRoom);
+            }
+            //Joins the room
+            socket.join(roomToJoin);
+            socket.currentRoom = roomToJoin;
+            //Add socket to map
+            const roomToEdit = rooms.get(roomToJoin);
+            roomToEdit.set(socket.id, socket.username);
+            userList(roomToJoin);
+            socket.emit("roomJoined", roomToJoin);
+            console.log(`User (${socket.username}) joined room: ${socket.currentRoom}`);
+            console.log(socket.rooms);
         } else {
-
+            socket.emit("roomError", "The room you attempted to join does not exist!");
         }
     });
 });
@@ -292,11 +327,11 @@ app.get('/chat', isAuthenticated, (req, res) => {
 //                                         threads.forEach(t => t.type = 'thread');
 //                                         replies.forEach(r => r.type = 'reply');
 //                                         const allPosts = [...threads, ...replies];
-                                        
+
 //                                         allPosts.sort((a, b) => {
 //                                             return new Date(a.created_at) - new Date(b.created_at);
 //                                         });
-                                        
+
 //                                         res.render('profile', {
 //                                             user: user,
 //                                             posts: allPosts

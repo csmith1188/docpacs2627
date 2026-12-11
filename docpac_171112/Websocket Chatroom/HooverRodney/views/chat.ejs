@@ -3,7 +3,8 @@
 <h4>Welcome back, <i><%= currentUser.username %></i>!</h4>
 
 <h2><span>Connection Status: </span><span id="connectionStatus"></span></h2>
-<h2 id="roomActive">No Room Active</h2>
+<h2><span>Current Room: </span><span id="currentRoom">No Room Active</span></h2>
+<p id="error"></p>
 <form id="roomForm">
 <label for="rooms">Select a Chatroom</label><br>
 <select name="rooms" id="rooms">

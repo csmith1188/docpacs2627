@@ -1,23 +1,35 @@
 const socket = io();
-const connectionStatus = document.querySelector('#connectionStatus');
-const messageBox = document.querySelector('#message');
-const messageBtn = document.querySelector('#messageBtn');
-const roomJoinBtn = document.querySelector('#roomJoin');
-const roomInput = document.querySelector('#rooms');
+const connectionStatus = document.querySelector("#connectionStatus");
+const messageBox = document.querySelector("#message");
+const messageBtn = document.querySelector("#messageBtn");
+const roomInput = document.querySelector("#rooms");
+const roomDisplay = document.querySelector("#currentRoom");
+const errorMessage = document.querySelector("#error");
+const roomForm = document.querySelector("#roomForm");
 
-socket.on('connect', () => {
+socket.on("connect", () => {
     connectionStatus.textContent = "Active";
     messageBox.disabled = false;
     messageBtn.disabled = false;
 });
 
-socket.on('disconnect', () => {
+socket.on("disconnect", () => {
     connectionStatus.textContent = "Inactive";
     messageBox.disabled = true;
     messageBtn.disabled = true;
 });
 
-roomJoinBtn.addEventListener("click", (event) => {
+socket.on("roomJoined", roomToJoin => {
+    roomDisplay.textContent = roomToJoin;
+    errorMessage.textContent = "";
+});
+
+socket.on("roomError", errMessage => {
+    errorMessage.textContent = errMessage;
+});
+
+roomForm.addEventListener("submit", (event) => {
+    event.preventDefault();
     const roomToJoin = roomInput.value;
     socket.emit("joinRoom", roomToJoin);
 });
