@@ -1,0 +1,36 @@
+Test 1
+feature: registration
+Action: register account
+Expected: creates a new account
+Actual: it creates a new account
+Result: creation of new account that can be used to login with
+
+Test 2
+feature: duplicate registration
+Action: make a account with the same username
+Expected: it won't let u make the account
+Actual: it does not let me make the account
+Result: there can not be two of the same account and does not let u make a duplicate
+
+Test 3
+feature: Login
+Action: use the registered account to login in
+Expected: u login in with that account
+Actual: i login successfully
+Result: the login works with the newly registered account
+
+Test 4
+feature: invalid login
+Action: trying to login in with a non registered account
+Expected: i can't login with that username
+Actual:
+Result:
+
+Test 
+feature:
+Action:
+Expected:
+Actual:
+Result:
+
+unfinished tests i could probably just do this over the weekend but i also got to study for retakes so nah.
