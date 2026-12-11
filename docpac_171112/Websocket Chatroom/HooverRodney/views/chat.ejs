@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<h1>Chatroom</h1>
+<h4>Welcome back, <i><%= currentUser.username %></i>!</h4>
+
+<h2><span>Connection Status: </span><span id="connectionStatus"></span></h2>
+<h2><span>Current Room: </span><span id="currentRoom">No Room Active</span></h2>
+<p id="error"></p>
+<form id="roomForm">
+<label for="rooms">Select a Chatroom</label><br>
+<select name="rooms" id="rooms">
+    <option value="general">General</option>
+    <option value="games">Games</option>
+    <option value="help">Help</option>
+</select>
+<button id="roomJoin" type="submit">Join Room</button>
+</form>
+
+<ul id="userList">
+
+</ul>
+<ul id="messageList">
+
+</ul>
+
+<br><br><br>
+<form id="messageForm">
+    <label for="message">Message</label>
+    <input type="text" name="message" id="message">
+    <button id="messageBtn" type="submit">Send</button>
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/chat.js"></script>
+<!-- logout form already in header -->
+<%- include('partials/footer') %>

@@ -1,0 +1,5 @@
+.env
+
+data/chat.db
+
+node_modules/
