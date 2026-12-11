@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<h1>Socket Chat</h1>
+<p>Logged in as <strong><%= username %></strong></p>
+<p>Status: <span id="status">Connecting...</span></p>
+
+<form id="room-form">
+    <label for="room-select">Room</label>
+    <select id="room-select">
+        <% rooms.forEach((room) => { %>
+            <option value="<%= room %>"><%= room %></option>
+        <% }) %>
+    </select>
+    <button type="submit">Join / Switch Room</button>
+</form>
+
+<p>Current room: <strong id="current-room">None</strong></p>
+<p id="error" class="error"></p>
+
+<div class="chat-layout">
+    <section>
+        <h2>Messages</h2>
+        <ul id="messages"></ul>
+
+        <form id="message-form">
+            <input type="text" id="message-input" maxlength="300" autocomplete="off"
+                   placeholder="Type a message" disabled>
+            <button type="submit" id="send-button" disabled>Send</button>
+        </form>
+    </section>
+
+    <aside>
+        <h2>Users in room</h2>
+        <ul id="user-list"></ul>
+    </aside>
+</div>
+
+<form action="/logout" method="post">
+    <button type="submit">Log out</button>
+</form>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/public/chat.js"></script>
+
+<%- include('partials/footer') %>
