@@ -1,0 +1,214 @@
+Socket Chat - Test Record
+Server: http://localhost:3000 (node app.js)
+Tested with two separate login sessions (two different accounts, separate cookies),
+plus a second tab on the same account where noted.
+
+Test 1
+Feature: Registration
+Action: Submit the register form with a new username (3-20 letters/numbers/underscores) and a 6+ character password
+Expected: Account is created with a bcrypt password hash and the user is redirected to /login with "Account created"
+Actual: Account was created and the browser was redirected to /login?registered=1 showing "Account created. Please log in."
+Result: Pass
+
+Test 2
+Feature: Duplicate registration
+Action: Register again using a username that already exists
+Expected: Registration is rejected with an error and no second account is created
+Actual: Page returned 400 with "That username is already taken."
+Result: Pass
+
+Test 3
+Feature: Login
+Action: Log in with a correct username and password
+Expected: Session stores the user ID and username and the user is redirected to /chat
+Actual: Redirected to /chat with a session cookie; the chat page showed "Logged in as <username>"
+Result: Pass
+
+Test 4
+Feature: Invalid login
+Action: Log in with a correct username and a wrong password
+Expected: Login is rejected with a generic error and no session is created
+Actual: Page returned 401 with "Invalid username or password." and /chat still redirected to /login
+Result: Pass
+
+Test 5
+Feature: Logout
+Action: Click Log out, then try to open /chat with the old cookie
+Expected: Session is destroyed and /chat redirects to /login
+Actual: Logout redirected to /login and the old cookie was redirected to /login when opening /chat
+Result: Pass
+
+Test 6
+Feature: Protected chat route
+Action: Open /chat without logging in, then open it while logged in
+Expected: Without a session it redirects to /login; with a session it shows the chat page with the username and the general, games, and help options
+Actual: No session -> 302 to /login. With session -> 200 with username, room select (general, games, help), user list, message form, and status area
+Result: Pass
+
+Test 7
+Feature: Authenticated socket
+Action: Open /chat while logged in
+Expected: Socket.IO connects, the status shows Connected, and the server logs the socket ID with the session username
+Actual: Status showed "Connected"; server logged "Socket connected: <socket id> (<username>)"
+Result: Pass
+
+Test 8
+Feature: Unauthenticated socket
+Action: Open a Socket.IO connection to the server with no session cookie
+Expected: The connection is rejected and never reaches the chat handlers
+Actual: The client received connect_error "unauthorized" and no connection was logged
+Result: Pass
+
+Test 9
+Feature: Connection event
+Action: Open two authenticated chat pages
+Expected: Each page gets its own socket ID and its own connection log
+Actual: Two different socket IDs were created and logged; the server did not crash
+Result: Pass
+
+Test 10
+Feature: Disconnect event
+Action: Stop the server while a chat page is open
+Expected: The page shows the connection was lost, disables sending, and clears the current room
+Actual: Status changed to "Reconnecting...", Send and the message input were disabled, and the room showed "No room joined"
+Result: Pass
+
+Test 11
+Feature: Join general
+Action: Select general and click Join Room
+Expected: Server confirms the room, the current room shows general, and the user appears in the general list
+Actual: Current room changed to "general" only after the roomJoined confirmation; the user list showed the username; button changed to Switch Room
+Result: Pass
+
+Test 12
+Feature: Join games
+Action: Select games and click Switch Room
+Expected: Current room shows games and the user appears in the games list
+Actual: Current room showed "games" and the games list contained only that user
+Result: Pass
+
+Test 13
+Feature: Join help
+Action: Select help and click Switch Room
+Expected: Current room shows help and the user appears in the help list
+Actual: Current room showed "help" and the help list contained the user
+Result: Pass
+
+Test 14
+Feature: Invalid room
+Action: From the browser console run socket.emit("joinRoom", "secret-room")
+Expected: Server rejects the room, shows an error, and the previous room stays active
+Actual: Error "That room does not exist." was shown; the current room did not change
+Result: Pass
+
+Test 15
+Feature: Switch rooms
+Action: User B in general switches to games
+Expected: The same socket connection is kept and only room membership changes
+Actual: roomJoined returned room "games" with previousRoom "general"; the socket ID stayed the same and the page did not reload
+Result: Pass
+
+Test 16
+Feature: Leave old room
+Action: After User B switches from general to games, look at User A's general user list
+Expected: User B is removed from the general list
+Actual: User A's general list updated to show only User A
+Result: Pass
+
+Test 17
+Feature: Join new room
+Action: After User B switches to games, look at User B's games user list
+Expected: User B is listed in games and User A is not
+Actual: The games list showed only User B
+Result: Pass
+
+Test 18
+Feature: Message in general
+Action: User A sends "hello general" while A and B are in general
+Expected: Both users see "UserA: hello general"
+Actual: Both sessions received the message with User A's username from the session
+Result: Pass
+
+Test 19
+Feature: Message in games
+Action: User B sends "games only" while in games
+Expected: The message appears in games with room "games"
+Actual: User B received "games only" labeled with room games
+Result: Pass
+
+Test 20
+Feature: Message in help
+Action: User B sends "help me" while in help and User A is in general
+Expected: Only users in help see the message
+Actual: User B received the message; User A did not
+Result: Pass
+
+Test 21
+Feature: Blank message
+Action: Send an empty message and a message that is only spaces (UI and console)
+Expected: Nothing is broadcast
+Actual: The browser ignored the blank input; when sent through the console the server replied "Message cannot be empty." and nobody received anything
+Result: Pass
+
+Test 22
+Feature: Over-length message
+Action: From the console send a 501-character message
+Expected: Server rejects it
+Actual: Server replied "Message cannot be longer than 500 characters." and nothing was broadcast
+Result: Pass
+
+Test 23
+Feature: Message before joining
+Action: Send a message (through the console) before joining any room
+Expected: Server rejects it; the UI keeps the message box disabled until a room is joined
+Actual: Message input and Send were disabled before joining; the console attempt returned "Join a room before sending messages."
+Result: Pass
+
+Test 24
+Feature: Room-isolated messages
+Action: Send a message from a user in general while another user is in games, then the reverse
+Expected: Only users in the sender's room receive the message
+Actual: The games user received nothing from general, and the general user received nothing from games
+Result: Pass
+
+Test 25
+Feature: Room-specific user list
+Action: User A and User B both join general
+Expected: The general list shows both usernames and other rooms are not affected
+Actual: The general list showed both usernames; the list was only sent to sockets in general
+Result: Pass
+
+Test 26
+Feature: User removed after switching
+Action: User B switches rooms several times (general, games, help, general, games)
+Expected: User B appears only in the room they ended in
+Actual: The general list showed only User A; the games list showed only User B
+Result: Pass
+
+Test 27
+Feature: User removed after disconnecting
+Action: User B (in general) closes their chat tab
+Expected: User A's general list updates automatically without User B
+Actual: User A's list changed from [UserA, UserB] to [UserA] right away
+Result: Pass
+
+Test 28
+Feature: Two tabs using the same account
+Action: User A opens a second tab, joins general, then closes only that tab
+Expected: Each tab is its own connection; closing one tab removes only that connection
+Actual: The general list showed UserA twice (two connections), then UserA once after closing one tab
+Result: Pass
+
+Test 29
+Feature: HTML-like message text
+Action: Send <b>bold?</b> <img src=x onerror=alert(1)>
+Expected: Text is shown exactly as typed and no HTML or script runs
+Actual: The message showed the literal characters; nothing was bolded, no image loaded, and no alert appeared
+Result: Pass
+
+Test 30
+Feature: Server restart and reconnect
+Action: Join general, stop the server, then start it again
+Expected: The page shows disconnected, reconnects automatically, the user stays logged in, and they must join a room again because the server lost its room state
+Actual: Status went to Reconnecting..., then back to Connected with the same login; the current room showed "No room joined" until the user joined again
+Result: Pass
