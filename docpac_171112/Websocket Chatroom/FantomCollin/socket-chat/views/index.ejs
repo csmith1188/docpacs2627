@@ -1,0 +1,14 @@
+<%- include('partials/header') %>
+<h1>WELCOME TO THE AWESOME CHATROOM</h1>
+<% if (currentUser) { %>
+    <div id="chatButtonContainer">
+        <p>Logged in as <strong><%= currentUser.username %></strong></p>
+        <a href="/chat"><button>Start Chatting!</button></a>
+        </div>
+
+<% } %>
+
+
+
+
+<%- include('partials/footer') %>
