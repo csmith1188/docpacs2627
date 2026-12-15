@@ -217,11 +217,13 @@ const rooms = ['General', 'Games', 'Help'];
 // 
 const roomUsers = new Map(rooms.map(room => [room, new Map()]));
 
+// 
 function updateRoomUsers(room) {
     const usernames = [...roomUsers.get(room).values()]
     io.to(room).emit('roomUserList', usernames);
 }
 
+// 
 function leaveRoom(socket) {
     const previousRoom = socket.currentRoom;
     if (previousRoom) {
@@ -232,6 +234,7 @@ function leaveRoom(socket) {
     }
 }
 
+// 
 io.on('connection', (socket) => {
     console.log(`Connected: ${socket.username} (${socket.id})`);
     socket.currentRoom = null;
@@ -254,11 +257,14 @@ io.on('connection', (socket) => {
         ack({ ok: true, room });
     });
 
+    //
     socket.on('chatMessage', (msg, ack) => {
+        // 
         if (typeof ack !== 'function') {
             ack = () => { };
         };
 
+        // 
         if (!socket.currentRoom) {
             return ack({
                 ok: false,
@@ -266,6 +272,7 @@ io.on('connection', (socket) => {
             });
         };
 
+        // 
         if (typeof msg !== 'string' || !msg.trim()) {
             return ack({
                 ok: false,
@@ -273,8 +280,10 @@ io.on('connection', (socket) => {
             });
         };
 
+        // 
         const trimmedMsg = msg.trim();
 
+        // 
         if (trimmedMsg.length > 500) {
             return ack({
                 ok: false,
@@ -282,6 +291,7 @@ io.on('connection', (socket) => {
             });
         };
 
+        // 
         io.to(socket.currentRoom).emit('newMessage', {
             username: socket.username,
             text: trimmedMsg,
@@ -291,11 +301,12 @@ io.on('connection', (socket) => {
         ack({ ok: true });
 
     });
-
+    // 
     socket.on('connect_error', (err) => {
         statusEl.textContent = 'Could not connect: ' + err.message;
     });
 
+    // 
     socket.on('disconnect', () => {
         leaveRoom(socket);
         console.log(`Disconnected: ${socket.username} (${socket.id})`);
@@ -303,6 +314,7 @@ io.on('connection', (socket) => {
 
 });
 
+// Starts the server on the port using HTTP
 server.listen(6767, () => {
     console.log(`Link: http://localhost:6767`);
 })
