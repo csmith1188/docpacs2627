@@ -1,0 +1,347 @@
+
+/* ================================
+   AMAZING CHATROOM - GLOBAL STYLES
+
+   css made by chatgpt, edited by chatgpt
+================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0b14;
+    --surface: #151525;
+    --surface-hover: #202038;
+    --accent: #8b5cf6;
+    --accent-light: #a78bfa;
+    --text: #f4f4f5;
+    --muted: #9292a8;
+    --danger: #fb5252;
+    --border: #292940;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+/* ================================
+   HEADER / NAVIGATION
+================================ */
+
+header {
+    background: rgba(21, 21, 37, 0.9);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 8%;
+    backdrop-filter: blur(12px);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: var(--accent-light);
+}
+
+nav form {
+    margin-left: auto;
+}
+
+/* ================================
+   MAIN CONTENT
+================================ */
+
+body > h1,
+body > p,
+body > form,
+body > label,
+body > ul,
+body > select,
+body > button,
+body > #chatButtonContainer {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 55px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #a78bfa, #60a5fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px #8b5cf644;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ================================
+   INPUTS
+================================ */
+
+input,
+select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px #8b5cf633;
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+/* ================================
+   LOGIN / REGISTER
+================================ */
+
+form:not(nav form) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 30px;
+    width: min(90%, 400px);
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form label {
+    color: var(--text);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.element {
+    font-family: inherit;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
+}
+
+/* ================================
+   CHAT PAGE
+================================ */
+
+#status {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#roomSelect {
+    display: block;
+    margin: 15px auto;
+    min-width: 180px;
+}
+
+#joinBtn {
+    display: block;
+    margin: 10px auto;
+}
+
+#currentRoom {
+    color: var(--accent-light);
+    font-weight: 700;
+}
+
+body:has(#messages) {
+    padding-bottom: 30px;
+}
+
+#users,
+#messages {
+    list-style: none;
+    width: min(90%, 750px);
+    margin: 15px auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+#users {
+    min-height: 60px;
+}
+
+#messages {
+    min-height: 300px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+#messages li,
+#users li {
+    background: var(--surface-hover);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+#msgForm {
+    width: min(90%, 750px) !important;
+    display: flex;
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+    padding: 12px !important;
+}
+
+#msgInput {
+    flex: 1;
+    min-width: 0;
+}
+
+#error {
+    color: var(--danger);
+    text-align: center;
+    margin: 15px;
+}
+
+/* ================================
+   HOME PAGE
+================================ */
+
+#chatButtonContainer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px;
+    width: min(90%, 500px);
+    text-align: center;
+    margin: 30px auto;
+}
+
+#chatButtonContainer p {
+    margin-bottom: 20px;
+}
+
+/* ================================
+   FOOTER
+================================ */
+
+footer {
+    margin-top: auto;
+    padding: 20px 8%;
+    color: var(--muted);
+}
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #393951;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        margin-top: 35px;
+    }
+
+    #messages {
+        max-height: 350px;
+    }
+
+    form:not(nav form) {
+        padding: 22px;
+    }
+}
+
+sub {
+    vertical-align: sub;
+    float: right;
+    font-size: smaller;
+}
