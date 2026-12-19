@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<section class="card">
+    <h1>Log in</h1>
+
+    <% if (notice) { %>
+        <p class="notice"><%= notice %></p>
+    <% } %>
+    <% if (error) { %>
+        <p class="error"><%= error %></p>
+    <% } %>
+
+    <form action="/login" method="POST" class="stack-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" value="<%= username %>" required
+               autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <p>Need an account? <a href="/register">Register</a></p>
+</section>
+
+<%- include('partials/footer') %>

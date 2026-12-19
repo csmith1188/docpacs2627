@@ -1,0 +1,19 @@
+body {
+    font-family: sans-serif;
+    margin: 20px;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.error {
+    color: red;
+}
+
+.message-list {
+    list-style: none;
+    padding: 0;
+    height: 150px;
+    overflow-y: auto;
+}

@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="card">
+    <h1>Socket Chat</h1>
+    <p>A real-time chat with three rooms: general, games, and help.</p>
+    <% if (currentUser) { %>
+        <p>You are logged in as <strong><%= currentUser %></strong>.</p>
+        <p><a class="button" href="/chat">Open the chat</a></p>
+    <% } else { %>
+        <p>Create an account or log in to start chatting.</p>
+        <p>
+            <a class="button" href="/login">Log in</a>
+            <a class="button secondary" href="/register">Register</a>
+        </p>
+    <% } %>
+</section>
+
+<%- include('partials/footer') %>
