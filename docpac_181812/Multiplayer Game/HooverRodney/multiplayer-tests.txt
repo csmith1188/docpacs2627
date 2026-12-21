@@ -1,0 +1,83 @@
+Test 1
+Feature: First connection and waiting state
+Action: Open the game in one browser session and wait without joining.
+Expected: The page reports the server connection and asks for a player name.
+Actual: The page showed the connected state and asked for a name.
+Result: Pass
+
+Test 2
+Feature: Two player assignment and game start
+Action: Join from two separate browser sessions with different names.
+Expected: The server assigns two player numbers and starts one shared round.
+Actual: Both pages showed both names, player numbers, the same direction, and a running timer.
+Result: Pass
+
+Test 3
+Feature: Correct player input
+Action: Player 1 pressed the key matching the displayed direction.
+Expected: The server adds one point and both pages show the same score.
+Actual: The score increased from 0 to 1 and both pages displayed the updated score.
+Result: Pass
+
+Test 4
+Feature: Incorrect player input
+Action: A player pressed a direction different from the one shown.
+Expected: The score does not increase.
+Actual: The score stayed at 1.
+Result: Pass
+
+Test 5
+Feature: Reject a third player
+Action: A third browser connection requested to join while two players were in the match.
+Expected: The server rejects the request without changing the match.
+Actual: The third connection received "The game already has two players."
+Result: Pass
+
+Test 6
+Feature: Reject a nonplayer action
+Action: A connected socket that had not joined sent a playerInput event.
+Expected: The server rejects the action and does not change the score.
+Actual: The socket received "Join the game before playing."
+Result: Pass
+
+Test 7
+Feature: Reject malformed input
+Action: A participating player sent playerInput with null data.
+Expected: The server rejects the input and remains running.
+Actual: The player received "That direction is not valid." The match continued.
+Result: Pass
+
+Test 8
+Feature: Game over and winner
+Action: Let a round run until its timer reached zero.
+Expected: The server ends the round and all clients display the same result.
+Actual: The page displayed the winner or a tie and stopped the timer at zero.
+Result: Pass
+
+Test 9
+Feature: Reject actions after game over
+Action: A player sent playerInput after the round ended.
+Expected: The server rejects the action without changing the final score.
+Actual: The player received "The game is not in progress."
+Result: Pass
+
+Test 10
+Feature: Reset and second match
+Action: Select Play Again after a completed round.
+Expected: The server clears the scores, starts a new round, and updates both clients.
+Actual: The scores returned to zero and both pages showed the new round.
+Result: Pass
+
+Test 11
+Feature: Player disconnect during a match
+Action: Close one player's browser page during the match.
+Expected: The server cancels the round, clears scores, and leaves the other player waiting.
+Actual: The remaining page showed the disconnected player's name and returned to the waiting state.
+Result: Pass
+
+Test 12
+Feature: Replacement player
+Action: Join from a new browser session after a player disconnected.
+Expected: The new player takes the open spot and the server starts a new match.
+Actual: The new player joined as Player 2 and a fresh round began.
+Result: Pass

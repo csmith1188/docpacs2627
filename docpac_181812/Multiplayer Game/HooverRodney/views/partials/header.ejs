@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===== SITE HEADER ===== */
+
+        .site-header {
+            width: 100%;
+            background: #111a2a;
+            border-bottom: 1px solid #263750;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 4px 15px #00000030;
+        }
+
+        .navbar {
+            width: min(100%, 1100px);
+            min-height: 70px;
+            margin: 0 auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* ===== BRAND ===== */
+
+        .navbar-brand {
+            color: #e8f1ff;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+
+            text-decoration: none;
+            white-space: nowrap;
+
+            transition: color 0.2s ease;
+        }
+
+        .brand-accent {
+            color: #38bdf8;
+        }
+
+        .navbar-brand:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== NAVIGATION LINKS ===== */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link {
+            padding: 10px 16px;
+
+            color: #8998ae;
+            font-size: 0.9rem;
+            font-weight: 600;
+
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 8px;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #38bdf8;
+            background: #38bdf812;
+            border-color: #38bdf830;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                min-height: 60px;
+                padding: 0 16px;
+            }
+
+            .navbar-brand {
+                font-size: 0.95rem;
+            }
+
+            .nav-link {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+
+        }
+    </style>
+
+    <% if (url) {%>
+        <% if (url == "/") { %>
+            <link rel="stylesheet" href="style.css">
+        <% } %>
+    <% } %>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="/" class="navbar-brand">
+                <span class="brand-accent">Super Cool</span> Button Masher
+            </a>
+
+            <div class="nav-links">
+                <a href="/highscores" class="nav-link">
+                    High Scores
+                </a>
+            </div>
+        </nav>
+    </header>

@@ -1,0 +1,76 @@
+Event name: joinGame
+Direction: Client to server
+Data: { name: string }
+When emitted: The player enters a name and selects Join Game.
+Server validation: Name must be a string containing 1 to 20 non-space characters; the socket must not already be a player; the game must be waiting and have an open player spot.
+Result: Server assigns the socket to a player spot and broadcasts gameState. The match starts when the second player joins.
+
+Event name: playerAssigned
+Direction: Server to one client
+Data: { playerNumber: 1 | 2 }
+When emitted: The server accepts a joinGame request.
+Server validation: Sent only after the socket has been added to the player list.
+Result: The browser displays which player number it controls.
+
+Event name: joinRejected
+Direction: Server to one client
+Data: { message: string }
+When emitted: A join request has an invalid name or the match has no available spot.
+Server validation: The server checks the name, game phase, and number of connected players.
+Result: The browser displays the reason and permits another join attempt.
+
+Event name: gameState
+Direction: Server to all clients
+Data: { phase, players: [{ playerNumber, name, score }], direction, timeLeft, winner, winnerPlayerNumber }
+When emitted: A client connects, a player joins or leaves, a round starts, a correct input changes a score, or the timer changes.
+Server validation: The server builds this data from its own game state and does not include socket IDs.
+Result: All browsers display the same players, scores, direction, time, and result.
+
+Event name: playerInput
+Direction: Client to server
+Data: { direction: "up" | "right" | "down" | "left" }
+When emitted: A player presses a direction key, or presses A while tilting a controller stick.
+Server validation: The socket must belong to a player; the game must be playing; the direction must be allowed; and the player's last accepted input must be at least 150 milliseconds earlier.
+Result: A matching direction adds one point on the server. An incorrect direction adds no points.
+
+Event name: actionResult
+Direction: Server to one client
+Data: { correct: boolean }
+When emitted: A player's valid direction input is checked.
+Server validation: Sent after the server compares the input with the current direction.
+Result: The browser displays whether the direction was correct.
+
+Event name: actionRejected
+Direction: Server to one client
+Data: { message: string }
+When emitted: An unassigned player acts, an action is sent outside active play, the input data is invalid, the input is too soon, or a reset request is not allowed.
+Server validation: The server checks the socket, phase, input data, and timing before changing state.
+Result: The browser displays the rejection reason; the official game state stays unchanged.
+
+Event name: resetGame
+Direction: Client to server
+Data: None
+When emitted: A player selects Play Again after a match ends.
+Server validation: The requesting socket must be a player, the game must be over, and both players must still be connected.
+Result: The server starts a fresh round with cleared scores and a new direction.
+
+Event name: gameReset
+Direction: Server to all clients
+Data: The same game-state object used by gameState.
+When emitted: The server accepts a resetGame request and starts a fresh round.
+Server validation: Sent only after the reset request passes its checks.
+Result: All browsers show the new round.
+
+Event name: playerLeft
+Direction: Server to all clients
+Data: { name: string }
+When emitted: A participating socket disconnects.
+Server validation: The server first confirms that the socket was in the player list, removes it, and resets the match to waiting.
+Result: Remaining clients are told who left and see the waiting state.
+
+Event name: disconnect
+Direction: Socket.IO server to client / client connection lifecycle
+Data: Socket.IO connection event; no game data.
+When emitted: A browser connection closes or loses its connection.
+Server validation: Socket.IO reports the disconnected socket; the server checks whether it belonged to a player.
+Result: If it was a player, the server removes that player and resets the match to waiting.
