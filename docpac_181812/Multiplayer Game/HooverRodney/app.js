@@ -248,11 +248,11 @@ io.on('connection', (socket) => {
             return;
         }
 
-        const now = Date.now();
-        if (now - player.lastActionAt < 150) {
-            rejectAction(socket, 'Wait a moment before trying again.');
-            return;
-        }
+        // const now = Date.now();
+        // if (now - player.lastActionAt < 150) {
+        //     rejectAction(socket, 'Wait a moment before trying again.');
+        //     return;
+        // }
         player.lastActionAt = now;
 
         const correct = data.direction === game.direction;
