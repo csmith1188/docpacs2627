@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        /* ===== SITE HEADER ===== */
+
+        .site-header {
+            width: 100%;
+            background: #111a2a;
+            border-bottom: 1px solid #263750;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            box-shadow: 0 4px 15px #00000030;
+        }
+
+        .navbar {
+            width: min(100%, 1100px);
+            min-height: 70px;
+            margin: 0 auto;
+            padding: 0 24px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* ===== BRAND ===== */
+
+        .navbar-brand {
+            color: #e8f1ff;
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+
+            text-decoration: none;
+            white-space: nowrap;
+
+            transition: color 0.2s ease;
+        }
+
+        .brand-accent {
+            color: #38bdf8;
+        }
+
+        .navbar-brand:hover {
+            color: #38bdf8;
+        }
+
+        /* ===== NAVIGATION LINKS ===== */
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-link {
+            padding: 10px 16px;
+
+            color: #8998ae;
+            font-size: 0.9rem;
+            font-weight: 600;
+
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 8px;
+
+            transition: 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #38bdf8;
+            background: #38bdf812;
+            border-color: #38bdf830;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 500px) {
+
+            .navbar {
+                min-height: 60px;
+                padding: 0 16px;
+            }
+
+            .navbar-brand {
+                font-size: 0.95rem;
+            }
+
+            .nav-link {
+                padding: 8px 10px;
+                font-size: 0.8rem;
+            }
+
+        }
+    </style>
+
+<link rel="stylesheet" href="/style.css">
+<% if (url === "/") { %>
+<% } else if (url === "/highscores") { %>
+    <style>
+        /* ===== HIGHSCORES PAGE ===== */
+
+        /* ===== GLOBAL STYLES ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 0px 50px 20px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 22px;
+
+            background: #090d16;
+            color: #e8f1ff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ===== TITLE ===== */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 55px;
+            height: 3px;
+            margin: 12px auto 0;
+
+            background: #38bdf8;
+            border-radius: 10px;
+            box-shadow: 0 0 12px #38bdf8;
+        }
+
+        /* ===== LEADERBOARD CONTAINER ===== */
+        #leaderboard {
+            width: min(100%, 650px);
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: hidden;
+
+            background: #111a2a;
+            border: 1px solid #263750;
+            border-radius: 12px;
+
+            box-shadow: 0 8px 25px #00000030;
+        }
+
+        /* ===== TABLE HEADER ===== */
+        #leaderboard thead {
+            background: #16263a;
+        }
+
+        #leaderboard th {
+            padding: 18px 16px;
+
+            color: #38bdf8;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+
+            border-bottom: 1px solid #263750;
+        }
+
+        /* ===== TABLE BODY ===== */
+        #leaderboard td {
+            padding: 16px;
+
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+
+            color: #cbd5e1;
+            border-bottom: 1px solid #263750;
+        }
+
+        /* Alternating row backgrounds */
+        #leaderboard tbody tr:nth-child(odd) {
+            background: #111a2a;
+        }
+
+        #leaderboard tbody tr:nth-child(even) {
+            background: #0e1726;
+        }
+
+        /* Hover effect */
+        #leaderboard tbody tr:hover {
+            background: #192b40;
+            transition: background 0.2s ease;
+        }
+
+        /* Remove bottom border from final row */
+        #leaderboard tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ===== RANK COLUMN ===== */
+        #leaderboard td:first-child {
+            width: 90px;
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        /* ===== TOP THREE POSITIONS ===== */
+
+        /* First place */
+        #leaderboard tbody tr:nth-child(1) td:first-child {
+            color: #fbbf24;
+        }
+
+        /* Second place */
+        #leaderboard tbody tr:nth-child(2) td:first-child {
+            color: #cbd5e1;
+        }
+
+        /* Third place */
+        #leaderboard tbody tr:nth-child(3) td:first-child {
+            color: #cd7f32;
+        }
+
+        /* ===== SCORE COLUMN ===== */
+        #leaderboard td:last-child {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        /* ===== MESSAGE ===== */
+        #message {
+            width: min(100%, 650px);
+            padding: 16px;
+
+            text-align: center;
+            color: #8998ae;
+            font-size: 0.9rem;
+            line-height: 1.5;
+
+            background: #0e1522;
+            border: 1px dashed #30415a;
+            border-radius: 8px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 500px) {
+            body {
+                padding: 35px 16px 20px;
+                gap: 17px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            #leaderboard th,
+            #leaderboard td {
+                padding: 13px 8px;
+                font-size: 0.85rem;
+            }
+
+            #leaderboard th {
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+            }
+
+            #message {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+<% } %>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="/" class="navbar-brand">
+                <span class="brand-accent">Super Cool</span> Button Masher
+            </a>
+
+            <div class="nav-links">
+                <a href="/highscores" class="nav-link">
+                    High Scores
+                </a>
+            </div>
+        </nav>
+    </header>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Highscores | Super Cool Button Masher</title>
+
+    <%- include('partials/header', { url: '/highscores' }) %>
+</head>
+
+<body>
+
+    <h1>Highscores</h1>
+
+    <table id="leaderboard">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+
+        <tbody id="scores">
+
+        </tbody>
+    </table>
+
+    <div id="message"></div>
+
+    <script src="/highscores.js"></script>
+
+</body>
+</html>

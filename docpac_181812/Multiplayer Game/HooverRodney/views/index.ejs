@@ -1,0 +1,26 @@
+<%- include("partials/header") %>
+
+<main class="game">
+    <h1>Super Cool Button Masher!</h1>
+    <p>Race another player to match the direction. Use an arrow key or WASD, or tilt the left stick and press A.</p>
+
+    <form id="joinForm" class="join-form">
+        <label for="nameInput">Your name</label>
+        <input type="text" maxlength="20" id="nameInput" placeholder="Enter your name..." required>
+        <button id="joinButton" type="submit">Join Game</button>
+    </form>
+
+    <div id="connectionStatus" role="status">Connecting to the game server...</div>
+    <div id="playersBox" class="normaldiv">
+        <div id="playerOne">Player 1: Waiting to join</div>
+        <div id="playerTwo">Player 2: Waiting to join</div>
+    </div>
+    <div id="timerBox" class="normaldiv">Time: 20</div>
+    <div id="directionBox" class="normaldiv">WAITING</div>
+    <div id="controllerStatus">Use the arrow keys or WASD, or connect a controller.</div>
+    <div id="message" role="status">Enter your name and join the game.</div>
+    <button id="resetButton" type="button" hidden>Play Again</button>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/game.js"></script>
