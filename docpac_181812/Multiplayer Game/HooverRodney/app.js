@@ -148,6 +148,8 @@ function startGame() {
                 game.winner = 'It is a tie!';
             }
 
+            saveGameScores();
+
             stopGameTimer();
             sendGameState();
             return;
@@ -163,6 +165,23 @@ function startGame() {
 
 function rejectAction(socket, message) {
     socket.emit('actionRejected', { message: message });
+}
+
+function saveGameScores() {
+    const sql = 'INSERT INTO scores (name, score) VALUES (?, ?)';
+
+    game.players.forEach((player) => {
+        if (player.score > 0) {
+            db.run(sql, [player.name, player.score], (err) => {
+                if (err) {
+                    console.log('Database error:', err.message);
+                    return;
+                }
+
+                console.log(`Saved score for ${player.name}: ${player.score}`);
+            });
+        }
+    });
 }
 
 io.on('connection', (socket) => {
@@ -281,6 +300,6 @@ io.on('connection', (socket) => {
     });
 });
 
-server.listen(PORT, (0, 0, 0, 0), () => {
+server.listen(PORT, '0.0.0.0', () => {
     console.log(`Server active on port: ${PORT}`);
 });
