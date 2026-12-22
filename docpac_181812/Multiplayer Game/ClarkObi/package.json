@@ -1,0 +1,15 @@
+
+{
+  "name": "competitive-coin-flipping",
+  "version": "1.0.0",
+  "description": "A two-player multiplayer coin flipping game",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  }
+}
+

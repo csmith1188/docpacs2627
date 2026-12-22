@@ -1,0 +1,99 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #171923;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.container {
+    background: #252a3a;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    border-radius: 15px;
+}
+
+h1 {
+    color: #f5c542;
+}
+
+h2, h3 {
+    color: #ffffff;
+}
+
+p {
+    color: #d1d5e0;
+    line-height: 1.5;
+}
+
+input {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin: 10px;
+}
+
+button {
+    background: #e7b936;
+    color: #171923;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover:not(:disabled) {
+    background: #ffdb68;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.guess-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.guess {
+    min-width: 100px;
+}
+
+#scores {
+    background: #171923;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+#result {
+    color: #f5c542;
+    margin: 25px;
+}
+
+#finalResult {
+    color: #f5c542;
+    font-size: 26px;
+}
+
+#history {
+    background: #171923;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}

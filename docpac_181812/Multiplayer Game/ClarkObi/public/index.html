@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competitive Coin Flipping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Competitive Coin Flipping</h1>
+
+        <p>Welcome! Challenge another player to a coin-flipping duel.</p>
+
+        <section id="lobby">
+
+            <h2>Join Game</h2>
+
+            <input
+                type="text"
+                id="playerName"
+                placeholder="Enter your name"
+                maxlength="16"
+            >
+
+            <button id="joinButton">Play</button>
+
+            <p id="status">Waiting to join...</p>
+
+        </section>
+
+        <section id="game" hidden>
+
+            <h2>Game</h2>
+
+            <p id="round">Round: 1 / 3</p>
+
+            <p id="players"></p>
+
+            <p id="scores"></p>
+
+            <h3>Choose your guess</h3>
+
+            <div class="guess-buttons">
+                <button class="guess" data-guess="heads">Heads</button>
+                <button class="guess" data-guess="tails">Tails</button>
+                <button class="guess" data-guess="middle">Middle</button>
+            </div>
+
+            <p id="guessStatus">Choose your guess!</p>
+
+            <h3 id="result">Waiting for the coin flip...</h3>
+
+            <div id="history"></div>
+
+            <h2 id="finalResult"></h2>
+
+            <button id="resetButton" hidden>Play Again</button>
+
+        </section>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+
+</body>
+</html>

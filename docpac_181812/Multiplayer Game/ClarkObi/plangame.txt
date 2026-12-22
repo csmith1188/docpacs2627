@@ -1,0 +1,11 @@
+A Guess Arrives,
+waits for opponent,
+load game sceen,
+players send guesses,
+server identifys which player sent which guesses,
+server flips coin,
+server checks if guesses are correct or wrong and temporarily saves this data,
+server send results to be dispalyed by browser,
+page resets and repeats steps 4-9 twice,
+Final scores the whole game each game is show,
+users are allow to disconnect with making the other player win
