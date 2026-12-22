@@ -1,0 +1,234 @@
+Rock Paper Scissors - Multiplayer Tests
+Server: http://localhost:3000 (node app.js)
+Sessions: two separate browser sessions, plus a third session as a watcher. Invalid events were sent from the browser console and from a test script using socket.io-client.
+
+Test 1
+Feature: First connection
+Action: Open the game page in the first browser
+Expected: Page connects and shows the waiting state with 0 of 2 players
+Actual: Page connects and shows "Waiting for players. 0 of 2 have joined."
+Result: Pass
+
+Test 2
+Feature: Player assignment
+Action: First browser presses Join Game
+Expected: Server puts that socket in seat 1 and the page shows "You are: Player 1"
+Actual: Page shows Player 1 and "You joined as Player 1."
+Result: Pass
+
+Test 3
+Feature: Waiting state
+Action: Player 1 presses Ready before anyone else joins
+Expected: Server rejects it and the game stays in waiting
+Actual: Ready is rejected and the status still says 1 of 2 have joined
+Result: Pass
+
+Test 4
+Feature: Second connection
+Action: Open the page in a second browser session and press Join Game
+Expected: Server puts that socket in seat 2, both pages show 2 of 2 players and ask for Ready
+Actual: Second page shows Player 2, both pages show "Both players are here."
+Result: Pass
+
+Test 5
+Feature: Too many players
+Action: Open a third session and press Join Game
+Expected: Server rejects the join and the third session watches
+Actual: Third session gets "The game is full. You are watching." and both player pages show Watching: 1
+Result: Pass
+
+Test 6
+Feature: Game start
+Action: Player 1 presses Ready, then Player 2 presses Ready
+Expected: Game does not start after one Ready, then the server starts the match when both are ready
+Actual: After one Ready the game waits. After both, all pages show "The match has started." and Round 1
+Result: Pass
+
+Test 7
+Feature: Starting turn
+Action: Check every page after the start
+Expected: All pages show that Player 1 picks first in round 1
+Actual: Player 1 page says "Your turn to pick", Player 2 and the watcher say Player 1 is picking
+Result: Pass
+
+Test 8
+Feature: Out-of-turn action
+Action: Player 2 sends playerAction during Player 1's turn
+Expected: Server rejects the action and game state does not change
+Actual: Player 2 gets "It is Player 1's turn." and the turn stays on Player 1
+Result: Pass
+
+Test 9
+Feature: Valid player action
+Action: Player 1 picks Rock
+Expected: Server accepts the pick, keeps it hidden, and passes the turn to Player 2
+Actual: Player 1 sees "You picked Rock." Player 2 sees Player 1 (picked) and it is now Player 2's turn
+Result: Pass
+
+Test 10
+Feature: Hidden picks
+Action: Check the stateUpdate Player 2 received after Player 1 picked
+Expected: The state only says Player 1 picked, not what they picked
+Actual: The state has picked true for Player 1 and no pick value
+Result: Pass
+
+Test 11
+Feature: Repeated event
+Action: Player 1 sends playerAction again in the same round
+Expected: Server rejects it
+Actual: Player 1 gets "You already picked this round." and the state does not change
+Result: Pass
+
+Test 12
+Feature: Round result and turn order
+Action: Player 2 picks Scissors
+Expected: Server scores the round for Player 1, shows both picks, and Player 2 picks first in round 2
+Actual: Score is 1 to 0, Last Round shows rock vs scissors, round 2 starts with Player 2's turn
+Result: Pass
+
+Test 13
+Feature: Client synchronization
+Action: Compare the state on Player 1, Player 2, and the watcher after the round
+Expected: All three have the same state
+Actual: All three states match exactly
+Result: Pass
+
+Test 14
+Feature: Tie round
+Action: Both players pick Rock in a round
+Expected: Nobody scores and the round is shown as a tie
+Actual: Scores stay the same and Last Round says the round was a tie
+Result: Pass
+
+Test 15
+Feature: Win condition
+Action: Keep playing until Player 1 has 3 round wins
+Expected: Server ends the game and every page shows Player 1 as the winner
+Actual: All pages show "Game over. Player 1 wins." The winner page also says You won and the other says You lost
+Result: Pass
+
+Test 16
+Feature: Actions after game over
+Action: Player 2 sends playerAction after the game ended
+Expected: Server rejects it
+Actual: Player 2 gets "The game is over. Start a new match first." and the pick buttons are disabled
+Result: Pass
+
+Test 17
+Feature: Reset before game over
+Action: A player sends resetGame during a match
+Expected: Server rejects it
+Actual: Player gets "The game can only be reset after it ends."
+Result: Pass
+
+Test 18
+Feature: Game reset
+Action: Player 1 presses Play Again, then Player 2 presses Play Again
+Expected: One vote does not reset. After both, scores, round, last round, winner, and ready flags are cleared
+Actual: After one vote the game stays over. After both, all pages show "The game has been reset." with 0 to 0, round 1, and Ready buttons
+Result: Pass
+
+Test 19
+Feature: Second match
+Action: Both players press Ready after the reset
+Expected: A new match starts with Player 1 picking first
+Actual: New match starts at round 1 with Player 1's turn
+Result: Pass
+
+Test 20
+Feature: Player disconnect during game
+Action: Close Player 2's tab during the second match
+Expected: Player 1 wins by forfeit and the seat opens
+Actual: Player 1 page shows "Player 2 left the game." and "Player 1 wins because the other player left." Players connected shows 1
+Result: Pass
+
+Test 21
+Feature: Replacement player
+Action: The watcher presses Join Game after Player 2 left
+Expected: The watcher becomes Player 2
+Actual: The watcher page shows Player 2 and both players can press Play Again
+Result: Pass
+
+Test 22
+Feature: New match after a disconnect
+Action: Both players press Play Again, then Ready
+Expected: A new valid match starts
+Actual: Game resets to 0 to 0 and a new match starts
+Result: Pass
+
+Test 23
+Feature: Player disconnect while waiting
+Action: Close Player 2's tab while the game is in the ready phase
+Expected: Player is removed and the game goes back to waiting
+Actual: Player 1 page shows 1 of 2 players, waiting, and Player 1's ready flag is cleared
+Result: Pass
+
+Test 24
+Feature: Player disconnect after game over
+Action: Close Player 2's tab after a finished match
+Expected: The result stays, the seat opens, and Player 1 can still reset
+Actual: Result stays on screen, Players connected shows 1, and Play Again from Player 1 resets to waiting
+Result: Pass
+
+Test 25
+Feature: Player refresh
+Action: Refresh Player 2's page during a match
+Expected: The refresh counts as a disconnect, Player 1 wins by forfeit, and the refreshed page comes back as a watcher
+Actual: Player 1 wins by forfeit, the refreshed page shows "Not in the game (watching)" and can press Join Game again
+Result: Pass
+
+Test 26
+Feature: Nonplayer action
+Action: The watcher sends playerAction, playerReady, and resetGame from the console
+Expected: Server rejects all of them
+Actual: Watcher gets "You are not a player in this game.", "Only players can ready up.", and "Only players can reset the game." The game does not change
+Result: Pass
+
+Test 27
+Feature: Action before game start
+Action: Player 1 sends playerAction before the match starts
+Expected: Server rejects it
+Actual: Player 1 gets "The game has not started yet."
+Result: Pass
+
+Test 28
+Feature: Malformed socket event
+Action: Send playerAction with no data, with { choice: 5 }, and with the string "rock"
+Expected: Server rejects each one and stays running
+Actual: Each one gets "Send a choice of rock, paper, or scissors." and the turn does not change
+Result: Pass
+
+Test 29
+Feature: Value outside the allowed choices
+Action: Send playerAction with { choice: "lizard" }
+Expected: Server rejects it and the turn does not change
+Actual: Player gets "That is not a valid choice." and it is still their turn
+Result: Pass
+
+Test 30
+Feature: Another player's identifier and fake score
+Action: Send playerAction with { choice: "rock", seat: 2, score: 99 }
+Expected: Server ignores seat and score, uses the socket's own seat, and only counts the pick
+Actual: The pick counts for the real sender and the score stays 0
+Result: Pass
+
+Test 31
+Feature: Unknown event name
+Action: Emit an event called unknownEvent from the console
+Expected: Server ignores it
+Actual: Nothing happens and the server keeps running
+Result: Pass
+
+Test 32
+Feature: Repeated Ready and Join
+Action: Press Ready twice and send joinGame twice from the same player
+Expected: Server rejects the repeats
+Actual: Player gets "You are already ready." and "You are already in the game."
+Result: Pass
+
+Test 33
+Feature: Server remains running after invalid input
+Action: After all the invalid events above, open a new browser session
+Expected: Server is still running with a clean, valid state
+Actual: New session connects and shows waiting with 0 players and 0 to 0
+Result: Pass

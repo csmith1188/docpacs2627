@@ -1,0 +1,14 @@
+{
+  "name": "multiplayer-game",
+  "version": "1.0.0",
+  "description": "Two player rock paper scissors over Socket.IO",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}

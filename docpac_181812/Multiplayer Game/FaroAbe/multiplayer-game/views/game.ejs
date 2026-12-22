@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <p>First to <%= winsNeeded %> round wins takes the match. Players take turns picking each round, and picks stay hidden until both are in.</p>
+
+    <p>Connection: <span id="connection-status">Connecting...</span></p>
+    <p>You are: <strong id="identity">Not in the game</strong></p>
+    <p>Players connected: <span id="player-count">0</span> of 2 needed. Watching: <span id="spectator-count">0</span></p>
+
+    <h2>Status</h2>
+    <p id="status">Waiting for the server...</p>
+    <p id="message" class="error" hidden></p>
+
+    <p>
+        <button type="button" id="join-button">Join Game</button>
+        <button type="button" id="ready-button" hidden>Ready</button>
+        <button type="button" id="reset-button" hidden>Play Again</button>
+    </p>
+
+    <h2>Score</h2>
+    <p>Round: <span id="round">1</span></p>
+    <ul>
+        <li>Player 1: <span id="score-1">0</span> <span id="info-1"></span></li>
+        <li>Player 2: <span id="score-2">0</span> <span id="info-2"></span></li>
+    </ul>
+
+    <h2>Your Pick</h2>
+    <p>
+        <button type="button" class="choice" data-choice="rock" disabled>Rock</button>
+        <button type="button" class="choice" data-choice="paper" disabled>Paper</button>
+        <button type="button" class="choice" data-choice="scissors" disabled>Scissors</button>
+    </p>
+    <p id="my-pick"></p>
+
+    <h2>Last Round</h2>
+    <p id="last-round">No rounds played yet.</p>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/public/game.js"></script>
+</body>
+</html>

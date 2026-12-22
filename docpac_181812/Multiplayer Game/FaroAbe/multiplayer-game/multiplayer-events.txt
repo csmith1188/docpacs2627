@@ -1,0 +1,92 @@
+Rock Paper Scissors - Socket.IO Events
+
+Event name: joinGame
+Direction: Client to server
+Data: none
+When emitted: The user presses Join Game
+Server validation: Socket is not already seated, and an empty seat exists
+Result: Server stores the socket ID in seat 1 or 2, sends playerAssigned to that socket, sends playerJoined to everyone, moves the phase to ready if both seats are full, and broadcasts stateUpdate. Otherwise sends actionRejected.
+
+Event name: playerReady
+Direction: Client to server
+Data: none
+When emitted: A seated player presses Ready
+Server validation: Socket is a player, phase is ready, player is not already ready
+Result: Server marks the player ready and broadcasts stateUpdate. When both are ready the server starts the match and sends gameStarted. Otherwise sends actionRejected.
+
+Event name: playerAction
+Direction: Client to server
+Data: { choice: "rock" } (or "paper" or "scissors")
+When emitted: A player presses Rock, Paper, or Scissors
+Server validation: Socket is a player, phase is playing (not before start or after game over), data is an object with a string choice, choice is rock, paper, or scissors, player has not picked this round, it is that player's turn
+Result: Server stores the hidden pick and sends choiceAccepted to that player only. If the other player still has to pick, the turn passes to them. If both have picked, the server scores the round, checks for 3 wins, and starts the next round or ends the game. Then it broadcasts stateUpdate. Otherwise sends actionRejected and nothing changes.
+
+Event name: resetGame
+Direction: Client to server
+Data: none
+When emitted: A player presses Play Again after the game ends
+Server validation: Socket is a player, phase is over, player has not already asked
+Result: Server records the vote. When every seated player has voted, the server clears the match, sends gameReset, and the phase becomes ready (or waiting if only one player is left). Broadcasts stateUpdate. Otherwise sends actionRejected.
+
+Event name: stateUpdate
+Direction: Server to all clients
+Data: { phase, players: {1, 2}, playerCount, ready: {1, 2}, scores: {1, 2}, picked: {1, 2}, round, turn, lastRound, winner, endReason, resetVotes: {1, 2}, winsNeeded, spectators }
+When emitted: On every connection, disconnection, and accepted change
+Server validation: Not applicable. Only true or false is sent for the current picks, never the picks themselves.
+Result: Every browser redraws the page from this state.
+
+Event name: playerAssigned
+Direction: Server to one client
+Data: { seat: 1 } or { seat: 2 }
+When emitted: After a successful joinGame
+Server validation: Not applicable
+Result: That browser shows which player it controls.
+
+Event name: playerJoined
+Direction: Server to all clients
+Data: { seat }
+When emitted: After a successful joinGame
+Server validation: Not applicable
+Result: Browsers show that a player joined.
+
+Event name: gameStarted
+Direction: Server to all clients
+Data: { turn: 1 }
+When emitted: When both players are ready
+Server validation: Not applicable
+Result: Browsers show that the match has started. The new state comes in the stateUpdate that follows.
+
+Event name: choiceAccepted
+Direction: Server to one client
+Data: { choice, round }
+When emitted: After the server accepts that player's pick
+Server validation: Not applicable
+Result: Only the player who picked sees their own pick until the round ends.
+
+Event name: actionRejected
+Direction: Server to one client
+Data: a short message string
+When emitted: When any client event fails validation
+Server validation: Not applicable
+Result: That browser shows the reason in red. The game state does not change.
+
+Event name: gameOver
+Direction: Server to all clients
+Data: { winner, reason } where reason is "score" or "forfeit"
+When emitted: A player reaches 3 wins, or a player leaves during a match
+Server validation: Not applicable
+Result: Browsers show the same winner and the pick buttons stay disabled.
+
+Event name: gameReset
+Direction: Server to all clients
+Data: { phase }
+When emitted: After every seated player presses Play Again
+Server validation: Not applicable
+Result: Browsers show that the game reset and scores are back to 0.
+
+Event name: playerLeft
+Direction: Server to all clients
+Data: { seat, phase }
+When emitted: A seated player disconnects (tab closed, refresh, or lost connection)
+Server validation: Not applicable
+Result: Browsers show which player left. The seat opens and the stateUpdate that follows shows the new phase.
