@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Register</h1>
+    <form action="/register" method="POST" class="form-card">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" required minlength="3" maxlength="30">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required minlength="8" maxlength="128">
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

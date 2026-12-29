@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Create a Thread</h1>
+    <form action="/threads" method="POST" class="form-card">
+      <label for="title">Thread title</label>
+      <input id="title" name="title" type="text" required maxlength="100">
+
+      <label for="body">Opening post</label>
+      <textarea id="body" name="body" required maxlength="5000"></textarea>
+
+      <button type="submit">Create Thread</button>
+    </form>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

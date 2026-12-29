@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1>Forum</h1>
+    <% if (currentUser) { %>
+      <p><a class="button" href="/threads/new">Create a new thread</a></p>
+    <% } %>
+
+    <% if (threads.length === 0) { %>
+      <p>No threads have been posted yet.</p>
+    <% } else { %>
+      <section class="thread-list">
+        <% threads.forEach(function(thread) { %>
+          <article class="thread-card">
+            <h2><a href="/threads/<%= thread.id %>"><%= thread.title %></a></h2>
+            <p>
+              Started by <a href="/users/<%= thread.user_id %>"><%= thread.username %></a>
+              on <time><%= thread.created_at %></time>
+            </p>
+          </article>
+        <% }); %>
+      </section>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

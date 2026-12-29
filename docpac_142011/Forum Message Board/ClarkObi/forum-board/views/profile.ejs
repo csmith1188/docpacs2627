@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <h1><%= user.username %></h1>
+    <p>Account created: <time><%= user.created_at %></time></p>
+
+    <h2>Posts</h2>
+    <% if (posts.length === 0) { %>
+      <p>This user has not posted yet.</p>
+    <% } else { %>
+      <section class="profile-posts">
+        <% posts.forEach(function(post) { %>
+          <article class="profile-post">
+            <p><strong><%= post.type === 'thread' ? 'Started a thread' : 'Replied to a thread' %></strong></p>
+            <p><%= post.text %></p>
+            <p>
+              <time><%= post.created_at %></time>
+              - <a href="/threads/<%= post.thread_id %>">View discussion</a>
+            </p>
+          </article>
+        <% }); %>
+      </section>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<header class="site-header">
+  <nav>
+    <a class="brand" href="/">Forum Board</a>
+    <div class="nav-links">
+      <% if (currentUser) { %>
+        <a href="/threads/new">Create Thread</a>
+        <span>Welcome, <strong><%= currentUser.username %></strong></span>
+        <form action="/logout" method="POST" class="logout-form">
+          <button type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </nav>
+</header>

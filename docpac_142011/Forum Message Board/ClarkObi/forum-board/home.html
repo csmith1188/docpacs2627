@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Board</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+  <nav>
+    <a class="brand" href="/">Forum Board</a>
+    <div class="nav-links">
+      
+        <a href="/threads/new">Create Thread</a>
+        <span>Welcome, <strong>TestUser</strong></span>
+        <form action="/logout" method="POST" class="logout-form">
+          <button type="submit">Logout</button>
+        </form>
+      
+    </div>
+  </nav>
+</header>
+  <main>
+    <h1>Forum</h1>
+    
+      <p><a class="button" href="/threads/new">Create a new thread</a></p>
+    
+
+    
+      <section class="thread-list">
+        
+          <article class="thread-card">
+            <h2><a href="/threads/1">Test Thread</a></h2>
+            <p>
+              Started by <a href="/users/1">TestUser</a>
+              on <time>2026-12-29 15:08:32</time>
+            </p>
+          </article>
+        
+      </section>
+    
+  </main>
+  <footer class="site-footer">
+  <p>Forum Board</p>
+</footer>
+</body>
+</html>

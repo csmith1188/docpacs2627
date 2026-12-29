@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+  <main>
+    <article class="thread-detail">
+      <h1><%= thread.title %></h1>
+      <p class="meta">
+        Started by <a href="/users/<%= thread.user_id %>"><%= thread.username %></a>
+        on <time><%= thread.created_at %></time>
+      </p>
+      <p class="post-body"><%= thread.body %></p>
+    </article>
+
+    <section class="replies">
+      <h2>Replies</h2>
+      <% if (replies.length === 0) { %>
+        <p>No replies yet.</p>
+      <% } else { %>
+        <% replies.forEach(function(reply) { %>
+          <article class="reply">
+            <p class="meta">
+              <a href="/users/<%= reply.user_id %>"><%= reply.username %></a>
+              on <time><%= reply.created_at %></time>
+            </p>
+            <p><%= reply.body %></p>
+          </article>
+        <% }); %>
+      <% } %>
+    </section>
+
+    <% if (currentUser) { %>
+      <form action="/threads/<%= thread.id %>/replies" method="POST" class="form-card">
+        <label for="body">Write a reply</label>
+        <textarea id="body" name="body" required maxlength="3000"></textarea>
+        <button type="submit">Post Reply</button>
+      </form>
+    <% } else { %>
+      <p><a href="/login">Log in</a> to reply.</p>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
