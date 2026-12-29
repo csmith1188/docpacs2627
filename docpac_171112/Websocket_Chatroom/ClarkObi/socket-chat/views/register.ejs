@@ -1,0 +1,36 @@
+
+<%- include("partials/header") %>
+
+<div class="container">
+    <h1>Create an Account</h1>
+
+    <form action="/register" method="POST">
+        <label for="username">Username</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            minlength="3"
+            maxlength="20"
+            pattern="[a-zA-Z0-9_]+"
+            required
+        >
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account?
+        <a href="/login">Log in here</a>.
+    </p>
+</div>
+
+<%- include("partials/footer") %>
